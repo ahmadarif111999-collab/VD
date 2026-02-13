@@ -1,0 +1,906 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>For Fizza 💘</title>
+
+  <style>
+    :root{
+      --bg1:#120012;
+      --bg2:#2b0a1e;
+      --card:#1b0b16cc;
+      --text:#ffeaf2;
+      --muted:#f7b7cf;
+      --good:#7CFFB2;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      color:var(--text);
+      overflow-x:hidden;
+
+      background:
+        radial-gradient(1200px 800px at 20% 10%, #3a0c2a 0%, transparent 60%),
+        radial-gradient(900px 700px at 85% 20%, #4b1032 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+      position:relative;
+    }
+
+    /* Bears + hearts overlay pattern */
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      opacity:.22;
+      mix-blend-mode: screen;
+      background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'><rect width='160' height='160' fill='none'/>%3Cg transform='translate(18 18)' opacity='0.95'%3E%3Ccircle cx='40' cy='44' r='10' fill='%23ff79b8' opacity='0.55'/%3E%3Cpath d='M40 40c6-10 16-10 22 0c-6 5-16 5-22 0z' fill='%23ff79b8' opacity='0.55'/%3E%3C/g%3E%3Cg transform='translate(74 42)'%3E%3Ccircle cx='28' cy='30' r='24' fill='%23ffd6e7' opacity='0.55'/%3E%3Ccircle cx='10' cy='16' r='10' fill='%23ffd6e7' opacity='0.55'/%3E%3Ccircle cx='46' cy='16' r='10' fill='%23ffd6e7' opacity='0.55'/%3E%3Ccircle cx='20' cy='28' r='3' fill='%23240016' opacity='0.7'/%3E%3Ccircle cx='36' cy='28' r='3' fill='%23240016' opacity='0.7'/%3E%3Cpath d='M28 32c-5 0-8 3-8 6c0 5 6 9 8 9c2 0 8-4 8-9c0-3-3-6-8-6z' fill='%23240016' opacity='0.55'/%3E%3C/g%3E%3Cg transform='translate(20 92)' opacity='0.9'%3E%3Cpath d='M30 8c8-12 22-8 22 6c0 16-22 28-22 28S8 30 8 14C8 0 22-4 30 8z' fill='%23ffcc66' opacity='0.55'/%3E%3C/g%3E%3Cg transform='translate(110 104)' opacity='0.95'%3E%3Cpath d='M18 6c6-9 17-6 17 4c0 12-17 21-17 21S1 22 1 10c0-10 11-13 17-4z' fill='%23ff79b8' opacity='0.55'/%3E%3C/g%3E</svg>");
+      background-size: 180px 180px;
+      background-repeat: repeat;
+      z-index:0;
+    }
+
+    .wrap{max-width:1150px;margin:0 auto;padding:28px 18px 70px; position:relative; z-index:1;}
+    header{display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:18px; flex-wrap:wrap;}
+    h1{margin:0;font-size: clamp(26px, 4.2vw, 44px);letter-spacing:.4px;line-height:1.05;}
+    .sub{margin:6px 0 0;color:rgba(247,183,207,.95);font-size: clamp(13px, 1.8vw, 16px);}
+    .pillrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:flex-end}
+    .pill{
+      padding:10px 12px;border-radius:999px;background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: 0 10px 22px rgba(0,0,0,.15);
+      font-size:13px;color:var(--text);
+      backdrop-filter: blur(8px);
+      display:flex; gap:8px; align-items:center; user-select:none;
+    }
+
+    .grid{display:grid;grid-template-columns: 1.25fr .75fr;gap:16px;}
+    @media (max-width: 900px){ .grid{grid-template-columns:1fr} .pillrow{justify-content:flex-start} }
+
+    .card{
+      background: var(--card);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:16px;
+      backdrop-filter: blur(10px);
+      position:relative;
+      overflow:hidden;
+    }
+    .card h2{margin:0 0 10px;font-size:18px;letter-spacing:.2px;}
+    .tiny{font-size:12px;color:#ffd6e7cc}
+
+    .btnrow{display:flex;gap:10px;flex-wrap:wrap}
+    button{
+      border:none; cursor:pointer;
+      color:#240016;
+      background: linear-gradient(135deg, #ff5fb2, #ffd06e);
+      padding:10px 12px;
+      border-radius: 12px;
+      font-weight:900;
+      letter-spacing:.2px;
+      box-shadow: 0 12px 24px rgba(255,77,166,.22);
+      transition: transform .12s ease, filter .12s ease;
+      user-select:none;
+      font-size:13px;
+    }
+    button:hover{transform: translateY(-1px); filter:brightness(1.02)}
+    button:active{transform: translateY(0px) scale(.99)}
+    button.ghost{
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow:none;
+      font-weight:900;
+    }
+
+    /* Notes */
+    .noteBox{
+      margin-top:12px;
+      padding:12px;
+      border-radius:14px;
+      border:1px dashed rgba(255,255,255,.20);
+      background: rgba(0,0,0,.18);
+    }
+    .note{
+      font-size:15px; line-height:1.6;
+      color:#ffeaf2ee;
+      min-height: 160px;
+      white-space: pre-wrap;
+    }
+    .typeCursor{
+      display:inline-block;
+      width:10px;
+      margin-left:2px;
+      background: rgba(255,255,255,.6);
+      animation: blink .9s steps(1) infinite;
+      height: 1.1em;
+      transform: translateY(3px);
+    }
+    @keyframes blink{50%{opacity:0}}
+
+    /* Gifts */
+    .giftGrid{display:grid;grid-template-columns: repeat(2, 1fr);gap:10px;margin-top:10px;}
+    @media (max-width: 520px){ .giftGrid{grid-template-columns: 1fr} }
+    .gift{
+      border-radius: 16px; padding:12px;
+      background: rgba(255,255,255,.07);
+      border:1px solid rgba(255,255,255,.12);
+      display:flex; gap:10px; align-items:flex-start;
+      cursor:pointer;
+      transition: transform .12s ease, background .12s ease;
+      user-select:none; position:relative; overflow:hidden;
+    }
+    .gift:hover{transform: translateY(-1px); background: rgba(255,255,255,.09)}
+    .emoji{font-size: 24px; filter: drop-shadow(0 10px 14px rgba(0,0,0,.25));}
+    .gift strong{display:block}
+    .gift small{color:#ffd6e7cc}
+    .giftReveal{
+      margin-top:8px; padding:10px;
+      border-radius:14px;
+      background: rgba(0,0,0,.18);
+      border:1px dashed rgba(255,255,255,.18);
+      display:none;
+      color:#ffeaf2ee; line-height:1.45;
+      white-space: pre-wrap;
+    }
+    .gift.open .giftReveal{display:block}
+
+    /* Scratch cards */
+    .scratchRow{display:grid;grid-template-columns: 1fr 1fr;gap:12px;margin-top:12px;}
+    @media (max-width: 900px){ .scratchRow{grid-template-columns:1fr} }
+    .scratchWrap{
+      border-radius: 18px; overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+      position:relative;
+      box-shadow: 0 10px 28px rgba(0,0,0,.28);
+      min-height: 170px;
+    }
+    .scratchContent{padding:14px 14px 16px; min-height:170px; position:relative;}
+    .scratchTitle{display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; gap:8px;}
+    .tag{
+      font-size:12px; color:#240016;
+      background: rgba(255,208,110,.95);
+      padding:4px 8px;
+      border-radius:999px;
+      font-weight:1000;
+    }
+    canvas{position:absolute; inset:0;width:100%;height:100%;touch-action:none;}
+    .hint{color:#ffd6e7cc;font-size:12px;margin-top:8px;}
+    .doneBadge{
+      position:absolute; top:10px; right:10px;
+      background: rgba(124,255,178,.20);
+      border:1px solid rgba(124,255,178,.35);
+      color: var(--good);
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:1000;
+      display:none;
+      z-index:2;
+    }
+    .scratchWrap.done .doneBadge{display:block}
+
+    /* Quotes + poems */
+    .quote{
+      font-size:16px; line-height:1.55;
+      padding:12px; border-radius:14px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.12);
+      min-height: 92px;
+      white-space: pre-wrap;
+    }
+    .divider{height:1px;background: rgba(255,255,255,.12);margin:14px 0;}
+
+    .tabs{display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 10px;}
+    .tab{
+      padding:8px 10px;border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      font-weight:1000;font-size:12px;
+      cursor:pointer;user-select:none;
+    }
+    .tab.active{
+      background: linear-gradient(135deg, #ff5fb2, #ffd06e);
+      color:#240016;border:none;
+    }
+    .poemBox{
+      padding:12px;border-radius:14px;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.12);
+      white-space: pre-wrap;
+      line-height:1.7;color:#ffeaf2ee;
+      min-height: 220px;
+    }
+    .poemTitle{font-weight:1000;letter-spacing:.2px;margin-bottom:6px;color:#ffd6e7;}
+
+    /* Modal */
+    .modalBack{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none; align-items:center; justify-content:center;
+      padding:18px; z-index:50;
+    }
+    .modal{
+      max-width: 760px;width:100%;
+      background: rgba(20,6,14,.90);
+      border:1px solid rgba(255,255,255,.16);
+      border-radius: 22px;
+      box-shadow: 0 24px 80px rgba(0,0,0,.55);
+      padding:16px; backdrop-filter: blur(12px);
+      position:relative; overflow:hidden;
+    }
+    .modal h3{margin:0 0 8px}
+    .close{
+      position:absolute; top:12px; right:12px;
+      background: rgba(255,255,255,.08);
+      color: var(--text);
+      border:1px solid rgba(255,255,255,.14);
+      box-shadow:none;
+      padding:8px 10px;border-radius: 12px;font-weight:1000;
+    }
+    .mini{color:#ffd6e7cc;font-size:12px;margin-top:10px;}
+
+    /* Floating hearts */
+    .heart{
+      position:fixed;
+      left: var(--x);
+      top: var(--y);
+      font-size: var(--s);
+      opacity:.0;
+      pointer-events:none;
+      transform: translate(-50%, -50%);
+      animation: floatUp var(--d) ease-in forwards;
+      filter: drop-shadow(0 12px 20px rgba(0,0,0,.35));
+      z-index:5;
+    }
+    @keyframes floatUp{
+      0%{opacity:0; transform: translate(-50%,-30%) scale(.9)}
+      10%{opacity:.95}
+      100%{opacity:0; transform: translate(calc(-50% + var(--dx)), calc(-50% - 220px)) scale(1.2)}
+    }
+
+    footer{margin-top:16px;color:#ffd6e7cc;font-size:12px;text-align:center;}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>For Fizza, My Valentine 💘</h1>
+         <p class="sub">Tap, scratch, and smile — everything here is for you. 💘</p>
+      </div>
+      <div class="pillrow">
+        <div class="pill">🧸💗 Bears & Hearts Mode</div>
+        <div class="pill" title="Tap anywhere to sprinkle hearts">✨ Tap for hearts</div>
+      </div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT -->
+      <div class="card">
+        <h2>💌 Notes (10)</h2>
+        <p class="tiny">Pick a note — it types itself like a secret.</p>
+
+        <div class="btnrow" id="noteButtons"></div>
+
+        <div class="btnrow" style="margin-top:10px;">
+          <button id="copyBtn">Copy note</button>
+          <button class="ghost" id="nextNoteBtn">Next note</button>
+        </div>
+
+        <div class="noteBox">
+          <div id="note" class="note"></div>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>🎁 Gifts (10)</h2>
+        <p class="tiny">Tap each gift to unwrap a surprise for Fizza.</p>
+        <div class="giftGrid" id="giftGrid"></div>
+
+        <div class="divider"></div>
+
+        <h2>🎟️ Scratch cards (10)</h2>
+        <p class="tiny">Scratch with finger/mouse to reveal. (Each one is different.)</p>
+        <div class="scratchRow" id="scratchRow"></div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="card">
+        <h2>💬 Quotes & sayings</h2>
+        <p class="tiny">New line whenever you want.</p>
+        <div class="btnrow">
+          <button id="newQuoteBtn">New quote</button>
+          <button class="ghost" id="favQuoteBtn">Save as favorite</button>
+          <button class="ghost" id="celebrateBtn">Celebrate</button>
+        </div>
+        <div class="quote" id="quoteBox"></div>
+        <p class="tiny" id="favLine" style="margin-top:10px;"></p>
+
+        <div class="divider"></div>
+
+        <h2>📝 Poems (10)</h2>
+        <p class="tiny">Tap tabs to switch — one poem at a time.</p>
+        <div class="tabs" id="poemTabs"></div>
+        <div class="poemBox" id="poemBox"></div>
+
+        <div class="divider"></div>
+
+        <div class="btnrow">
+          <button id="openPoemBtn">Open a special poem</button>
+        </div>
+        <p class="mini">Tip: send this single file to her — it works offline too.</p>
+      </div>
+    </div>
+
+    <footer>
+      Made for Fizza 🧸💗 (Tap anywhere for hearts)
+    </footer>
+  </div>
+
+  <!-- Modal -->
+  <div class="modalBack" id="modalBack" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="close" id="closeModal">Close</button>
+      <h3 id="modalTitle">A Special Poem</h3>
+      <div class="poemBox" id="modalBody" style="min-height:auto;"></div>
+      <div class="mini" id="modalMini"></div>
+    </div>
+  </div>
+
+<script>
+  const HER_NAME = "Fizza";
+
+  // ---------- Hearts on tap ----------
+  const heartEmojis = ["💗","💖","💘","💝","💞","💕","💓","💜","🌹","✨","🧸"];
+  function spawnHeart(x,y){
+    const el = document.createElement('div');
+    el.className = 'heart';
+    el.textContent = heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    const s = (Math.random()*18 + 18).toFixed(0) + 'px';
+    const d = (Math.random()*1.2 + 1.2).toFixed(2) + 's';
+    const dx = (Math.random()*120 - 60).toFixed(0) + 'px';
+    el.style.setProperty('--x', x+'px');
+    el.style.setProperty('--y', y+'px');
+    el.style.setProperty('--s', s);
+    el.style.setProperty('--d', d);
+    el.style.setProperty('--dx', dx);
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(), 2200);
+  }
+  window.addEventListener('pointerdown', (e)=> spawnHeart(e.clientX, e.clientY));
+
+  // ---------- Notes (10) Roman Urdu + English (a bit long) ----------
+  const noteEl = document.getElementById('note');
+  const copyBtn = document.getElementById('copyBtn');
+  const nextNoteBtn = document.getElementById('nextNoteBtn');
+  const noteButtons = document.getElementById('noteButtons');
+
+  let typing = false, typeTimer = null, currentNoteIndex = 0;
+
+  const notes = [
+`Hey ${HER_NAME}…
+
+Aaj sirf itna kehna hai ke tumhari presence se mera din easy ho jata hai.
+Tum jab hans deti ho na, lagta hai sab tension thori si pighal gayi.
+
+Mein ap se pyaar aise karta hoon ke kabhi kabhi lafz kam par jaate hain,
+lekin dil ke andar ek consistent sa “thank you” chal raha hota hai — for being you.
+Happy Valentine’s Day, meri jaan. 💗`,
+
+`Dear ${HER_NAME},
+
+Tumhari aankhon mein ek ajeeb sa sukoon hai — jese koi safe place.
+Aur tumhari smile… woh toh seedha dil pe asar karti hai.
+
+Mein ap se pyaar aise karta hoon ke tumhari khushi meri priority ban jaati hai,
+aur tumhara dukh dekh ke mere andar sab kuch restless ho jata hai.
+Bas itna yaad rakhna: I’m here. Always. 💝`,
+
+`${HER_NAME},
+
+Kabhi kabhi sochta hoon tum itni pyaari kyun ho?
+Phir yaad aata hai — tum sirf beautiful nahi, tum kind bhi ho.
+That’s rare.
+
+Mein ap se pyaar aise karta hoon ke tumhara naam meri duaon mein aa jata hai
+without even trying. Tum mere liye special ho, loud nahi — deep. 💘`,
+
+`Fizza…
+
+Tumhari baat karne ka style, tumhara “hmm” bhi cute lagta hai.
+Tumhare saath time slow ho jata hai, aur duniya thori si soft.
+
+Mein ap se pyaar aise karta hoon ke tumhare liye choti choti cheezen
+badi lagti hain — ek text, ek care, ek “khaana khaya?”
+Because you matter to me… a lot. 💗`,
+
+`My ${HER_NAME},
+
+If I could, I’d keep you away from every heavy feeling.
+Tumhari life mein peace ho, aur tumhara dil hamesha halka rahe.
+
+Mein ap se pyaar aise karta hoon ke main tumhari respect ko romance se upar rakhta hoon,
+because real love protects, it doesn’t pressure.
+You are my favorite person. 💝`,
+
+`${HER_NAME},
+
+Tum jab meri baat sun leti ho na, without judging,
+mujhe lagta hai main theek hoon — even on my messy days.
+
+Mein ap se pyaar aise karta hoon ke tumhare saath future imagine karna easy lagta hai:
+simple life, genuine laughs, long talks, and your hand in mine.
+Bas tum raho. 💘`,
+
+`Fizza jaan,
+
+Tumhari smile mera mood fix kar deti hai.
+Aur tumhari aankhein… jese koi poem bina likhe hi complete.
+
+Mein ap se pyaar aise karta hoon ke main tumhe “impress” karne se zyada
+tumhe “safe” feel karwana chahta hoon.
+Valentine’s ho ya normal day — you’re my choice. 💗`,
+
+`Dear Fizza,
+
+Mujhe tumhari woh side pasand hai jo sirf close log dekhte hain:
+tumhari softness, tumhari care, tumhara pure heart.
+
+Mein ap se pyaar aise karta hoon ke main tumhe small details mein notice karta hoon —
+tumhara tone, tumhari excitement, tumhari silence.
+Everything about you feels like home. 💝`,
+
+`${HER_NAME},
+
+Agar kabhi tumhe lage ke tum alone ho,
+toh yaad rakhna main tumhare saath hoon — in prayers, in thoughts, in effort.
+
+Mein ap se pyaar aise karta hoon ke main tumhe lose karne ka soch bhi nahi sakta.
+Main sirf tumhe cherish kar sakta hoon, daily, quietly, sincerely. 💘`,
+
+`Fizza…
+
+Valentine’s Day is cute, but you are the real celebration.
+Tum meri life ka woh part ho jahan main breathe kar pata hoon.
+
+Mein ap se pyaar aise karta hoon ke main tumhara “aaj kaisa din tha?”
+poochhna nahi bhoolta — because your day matters to me.
+Happy Valentine’s Day, meri pyaari si Fizza. 💗`
+  ];
+
+  function typeText(text){
+    clearInterval(typeTimer);
+    typing = true;
+    noteEl.textContent = "";
+    const cursor = document.createElement('span');
+    cursor.className = 'typeCursor';
+    noteEl.appendChild(cursor);
+
+    let i = 0;
+    typeTimer = setInterval(()=>{
+      if(i >= text.length){
+        clearInterval(typeTimer);
+        typing = false;
+        cursor.remove();
+        noteEl.textContent = text;
+        return;
+      }
+      cursor.insertAdjacentText('beforebegin', text[i]);
+      i++;
+    }, 16);
+  }
+
+  function setActiveNote(i){
+    currentNoteIndex = (i + notes.length) % notes.length;
+    document.querySelectorAll('.notePick').forEach(b=>{
+      b.classList.toggle('active', Number(b.dataset.note) === currentNoteIndex);
+    });
+    typeText(notes[currentNoteIndex]);
+  }
+
+  noteButtons.innerHTML = notes.map((_, i)=>
+    `<button class="ghost notePick" data-note="${i}">Note ${i+1}</button>`
+  ).join("");
+
+  document.querySelectorAll('.notePick').forEach(btn=>{
+    btn.addEventListener('click', ()=> setActiveNote(Number(btn.dataset.note)));
+  });
+
+  nextNoteBtn.addEventListener('click', ()=> setActiveNote(currentNoteIndex + 1));
+
+  copyBtn.addEventListener('click', async ()=>{
+    const t = noteEl.textContent.trim() || notes[currentNoteIndex];
+    try{
+      await navigator.clipboard.writeText(t);
+      toast("Copied 💗");
+    }catch(e){
+      const ta = document.createElement('textarea');
+      ta.value = t; document.body.appendChild(ta);
+      ta.select(); document.execCommand('copy'); ta.remove();
+      toast("Copied 💗");
+    }
+  });
+
+  // ---------- Gifts (10) ----------
+  const giftData = [
+    {emoji:"🎀", title:"Ribbon Promise", text:`${HER_NAME}, I promise to choose you gently — in busy days and in quiet nights.`},
+    {emoji:"🍫", title:"Chocolate Wish", text:`A wish: may your smile stay sweet, aur mein hamesha tumhari khushi ka reason banoon.`},
+    {emoji:"🌹", title:"Rose of Forever", text:`One rose for today… aur kal ke liye hazaar reasons.`},
+    {emoji:"🧸", title:"Teddy Hug", text:`Pocket hug for you: jab miss karo, samajh lena main tumhe tight hug kar raha hoon.`},
+    {emoji:"✨", title:"Sparkle Charm", text:`Tumhari presence se moments sparkle karte hain — that’s your magic.`},
+    {emoji:"🎶", title:"Song for You", text:`Agar tumhara naam melody hota, main usay repeat pe chala deta.`},
+    {emoji:"🌙", title:"Moonlight Note", text:`Moon bhi jealous hota hoga — tum itni roshan ho.`},
+    {emoji:"🕊️", title:"Peace Token", text:`Tum mere liye sukoon ho — calm, warm, aur bilkul theek.`},
+    {emoji:"📸", title:"Memory Frame", text:`Photos bhi chahiye, aur wo moments bhi jo sirf dil mein rehte hain.`},
+    {emoji:"💍", title:"Future Whisper", text:`Not a ring — bas itna: main tumhe apne future mein dekhta hoon, happily.`},
+  ];
+
+  const giftGrid = document.getElementById('giftGrid');
+  giftGrid.innerHTML = giftData.map((g, idx)=> `
+    <div class="gift" data-gift="${idx}">
+      <div class="emoji">${g.emoji}</div>
+      <div>
+        <strong>${g.title}</strong>
+        <small>Tap to unwrap</small>
+        <div class="giftReveal"></div>
+      </div>
+    </div>
+  `).join("");
+
+  giftGrid.addEventListener('click', (e)=>{
+    const gift = e.target.closest('.gift');
+    if(!gift) return;
+    const id = Number(gift.dataset.gift);
+    const reveal = gift.querySelector('.giftReveal');
+    gift.classList.toggle('open');
+    reveal.textContent = giftData[id].text;
+
+    const r = gift.getBoundingClientRect();
+    for(let i=0;i<6;i++){
+      spawnHeart(r.left + r.width*(0.2+Math.random()*0.6),
+                r.top + r.height*(0.25+Math.random()*0.6));
+    }
+  });
+
+  // ---------- Quotes ----------
+  const quoteBox = document.getElementById('quoteBox');
+  const favLine = document.getElementById('favLine');
+
+  const quotes = [
+    `${HER_NAME}, tumhari smile mera favorite kind of sunshine hai.`,
+    `Your eyes look like they’ve been keeping secrets from the stars.`,
+    `Mein ap se pyaar aise karta hoon ke tumhara naam meri dua ban jata hai.`,
+    `You’re not just beautiful — you’re comforting.`,
+    `Tumhara hansna meri tension ka enemy hai.`,
+    `I’d choose you in every universe and every ordinary Tuesday.`,
+    `Tumhari presence se day soft ho jata hai.`,
+    `Tum “pretty” bhi ho aur “peaceful” bhi — rare combo.`,
+    `Even silence feels romantic when it’s you on my mind.`,
+    `You make “home” feel like a person — and it’s you.`
+  ];
+
+  function newQuote(){
+    quoteBox.textContent = quotes[Math.floor(Math.random()*quotes.length)];
+  }
+  document.getElementById('newQuoteBtn').addEventListener('click', newQuote);
+  document.getElementById('favQuoteBtn').addEventListener('click', ()=>{
+    favLine.textContent = `⭐ Favorite saved: “${quoteBox.textContent || 'Tap “New quote” first 🙂'}”`;
+  });
+  newQuote();
+
+  // ---------- Poems (10) with tabs ----------
+  const poems = [
+    {title:"1) Her Eyes", body:
+`In your eyes, the evening learns to glow,
+two soft lanterns, warm and slow.
+They don’t just look — they understand,
+like peace arriving, hand in hand.
+
+One glance, and the world feels right,
+as if my heart remembered light.`},
+
+    {title:"2) Her Smile", body:
+`Your smile is the gentlest kind of magic;
+it turns ordinary into something golden.
+It’s a sunrise that knows my name,
+a quiet “stay” in a crowded day.`},
+
+    {title:"3) Beautiful, Up Close", body:
+`You’re beautiful in the way music is —
+not just heard, but felt.
+In small things: your laugh, your kindness,
+your calm that settles the room.`},
+
+    {title:"4) Fizza’s Glow", body:
+`${HER_NAME}, you glow in ways lights can’t copy —
+a warmth that stays after you’ve left the room.
+Even my busiest thoughts slow down
+when you’re the one I’m thinking of.`},
+
+    {title:"5) Soft Thunder", body:
+`Your beauty isn’t loud — it’s certain,
+like thunder far away,
+like a promise in the sky.
+I notice you in everything gentle.`},
+
+    {title:"6) The Way You Listen", body:
+`The way you listen is love itself —
+patient, soft, and present.
+It makes me want to be better,
+without you even asking.`},
+
+    {title:"7) A Thousand Reasons", body:
+`I could list a thousand reasons I adore you,
+but I’d still miss the best one:
+you, exactly as you are,
+simply existing — and making life sweeter.`},
+
+    {title:"8) Little Miracles", body:
+`Your laugh is a little miracle.
+Your eyes are a bigger one.
+And your smile is proof
+that happiness has a shape.`},
+
+    {title:"9) My Favorite Thought", body:
+`If my mind had a favorite place to rest,
+it would rest on you —
+on your name, your voice,
+your soft, steady presence.`},
+
+    {title:"10) Always", body:
+`I don’t want perfect moments.
+I want real ones —
+with your hand in mine,
+your smile nearby,
+and our “always” growing quietly every day.`},
+  ];
+
+  const poemTabs = document.getElementById('poemTabs');
+  const poemBox = document.getElementById('poemBox');
+
+  function escapeHtml(str){
+    return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+  }
+
+  function setPoem(i){
+    poemTabs.querySelectorAll('.tab').forEach((t, idx)=> t.classList.toggle('active', idx===i));
+    poemBox.innerHTML = `<div class="poemTitle">${poems[i].title}</div>${escapeHtml(poems[i].body)}`;
+  }
+
+  poemTabs.innerHTML = poems.map((p, idx)=>
+    `<div class="tab ${idx===0?'active':''}" data-idx="${idx}">Poem ${idx+1}</div>`
+  ).join("");
+
+  poemTabs.addEventListener('click', (e)=>{
+    const tab = e.target.closest('.tab');
+    if(!tab) return;
+    setPoem(Number(tab.dataset.idx));
+  });
+  setPoem(0);
+
+  // ---------- Modal special poem ----------
+  const modalBack = document.getElementById('modalBack');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalBody = document.getElementById('modalBody');
+  const modalMini = document.getElementById('modalMini');
+
+  document.getElementById('openPoemBtn').addEventListener('click', ()=>{
+    modalTitle.textContent = "Tonight (for Fizza)";
+    modalBody.textContent =
+`Tonight, I don’t want the world.
+I want you.
+
+Main chahta hoon ke tum hamesha safe feel karo —
+mere words mein bhi, meri presence mein bhi.
+
+Agar love ek ghar hai,
+toh tum woh roshni ho
+jo raat ko bhi andhera nahi lagne deti.
+
+Happy Valentine’s Day, Fizza.`;
+    modalMini.textContent = "P.S. Screenshot this and send it to her 💗";
+    openModal();
+  });
+
+  function openModal(){ modalBack.style.display='flex'; modalBack.setAttribute('aria-hidden','false'); }
+  function closeModal(){ modalBack.style.display='none'; modalBack.setAttribute('aria-hidden','true'); }
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+  modalBack.addEventListener('click', (e)=>{ if(e.target === modalBack) closeModal(); });
+  window.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+  // ---------- Celebrate ----------
+  document.getElementById('celebrateBtn').addEventListener('click', ()=>{
+    const x = window.innerWidth/2, y = 120;
+    for(let i=0;i<28;i++){
+      setTimeout(()=>spawnHeart(x + (Math.random()*240-120), y + (Math.random()*70-35)), i*18);
+    }
+    toast("Celebration 💖");
+  });
+
+  // ---------- Scratch cards (10) ----------
+  const scratchRow = document.getElementById('scratchRow');
+  const scratchCards = [
+    {title:"Secret Compliment", body:`${HER_NAME}, tumhari beauty calm aur powerful hai — jese duniya thori si ruk ke tumhe dekhna chahti ho.`},
+    {title:"Her Eyes", body:`Tumhari aankhein sirf roshan nahi — woh sukoon bhi deti hain. One look, and my day behaves.`},
+    {title:"Her Smile", body:`Tumhari smile mera favorite surprise hai. It fixes the day before it knows it was broken.`},
+    {title:"Mini Date Voucher", body:`Voucher: chai + snacks + long walk. No phones (sirf pictures). Redeem anytime, ${HER_NAME}.`},
+    {title:"Teddy Note", body:`Pocket hug: jab miss karo, imagine I’m holding your hand tighter. 🧸`},
+    {title:"Three Words", body:`Main tumse pyaar karta hoon.`},
+    {title:"Sweet Reminder", body:`Tumhari khushi meri priority hai. Mein ap se pyaar aise karta hoon ke care automatic ho jati hai.`},
+    {title:"Promise", body:`I’ll protect your peace, respect your heart, and keep making you smile — always.`},
+    {title:"Lucky Me", body:`Some people search for “the one.” Main lucky hoon — it’s you, ${HER_NAME}.`},
+    {title:"Future", body:`Tumhara naam meri future stories mein already likha hua hai.`},
+  ];
+
+  scratchRow.innerHTML = scratchCards.map((c, idx)=> `
+    <div class="scratchWrap" id="scratch_${idx}">
+      <div class="doneBadge">REVEALED ✅</div>
+      <div class="scratchContent">
+        <div class="scratchTitle">
+          <strong>${c.title}</strong>
+          <span class="tag">SCRATCH</span>
+        </div>
+        <div class="scratchText" style="white-space:pre-wrap; color:#ffeaf2ee; line-height:1.45;">${escapeHtml(c.body)}</div>
+        <div class="hint">Hint: scratch about 55% to reveal fully.</div>
+      </div>
+      <canvas></canvas>
+    </div>
+  `).join("");
+
+  // ---------- Scratch engine ----------
+  function initScratch(wrapper){
+    const canvas = wrapper.querySelector('canvas');
+    const ctx = canvas.getContext('2d');
+    let w,h, isDown=false, last=null, revealed=false;
+
+    function resize(){
+      const rect = wrapper.getBoundingClientRect();
+      w = Math.floor(rect.width);
+      h = Math.floor(rect.height);
+      canvas.width = w * devicePixelRatio;
+      canvas.height = h * devicePixelRatio;
+      canvas.style.width = w+'px';
+      canvas.style.height = h+'px';
+      ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.fillStyle = 'rgba(255, 92, 168, .92)';
+      ctx.fillRect(0,0,w,h);
+
+      ctx.fillStyle = 'rgba(20, 0, 18, .85)';
+      ctx.font = '900 18px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+      ctx.fillText('Scratch me 🧸💗', 14, 34);
+      ctx.font = '800 13px system-ui, -apple-system, Segoe UI, Roboto, Arial';
+      ctx.fillStyle = 'rgba(20, 0, 18, .70)';
+      ctx.fillText('Use your finger or mouse', 14, 56);
+
+      ctx.globalCompositeOperation = 'destination-out';
+      wrapper.classList.remove('done');
+      revealed = false;
+    }
+
+    function scratch(x,y){
+      ctx.beginPath();
+      ctx.arc(x,y, 18, 0, Math.PI*2);
+      ctx.fill();
+      if(last){
+        ctx.lineWidth = 36;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(last.x,last.y);
+        ctx.lineTo(x,y);
+        ctx.stroke();
+      }
+      last = {x,y};
+    }
+
+    function getPos(ev){
+      const rect = canvas.getBoundingClientRect();
+      const clientX = ev.touches ? ev.touches[0].clientX : ev.clientX;
+      const clientY = ev.touches ? ev.touches[0].clientY : ev.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function percentCleared(){
+      const img = ctx.getImageData(0,0,w,h).data;
+      let cleared = 0;
+      const step = 16;
+      for(let i=3; i<img.length; i += 4*step){
+        if(img[i] === 0) cleared++;
+      }
+      const total = Math.floor(img.length/(4*step));
+      return cleared/total;
+    }
+
+    function maybeDone(){
+      if(revealed) return;
+      if(percentCleared() > 0.55){
+        revealed = true;
+        wrapper.classList.add('done');
+        ctx.globalCompositeOperation = 'destination-out';
+        ctx.fillRect(0,0,w,h);
+        const r = wrapper.getBoundingClientRect();
+        for(let i=0;i<10;i++){
+          spawnHeart(r.left + r.width*(0.2+Math.random()*0.6),
+                    r.top + r.height*(0.25+Math.random()*0.6));
+        }
+        toast("Revealed 💝");
+      }
+    }
+
+    function down(ev){
+      ev.preventDefault();
+      isDown=true;
+      last=null;
+      const p = getPos(ev);
+      scratch(p.x,p.y);
+      maybeDone();
+    }
+    function move(ev){
+      if(!isDown) return;
+      ev.preventDefault();
+      const p = getPos(ev);
+      scratch(p.x,p.y);
+      maybeDone();
+    }
+    function up(){
+      isDown=false;
+      last=null;
+      maybeDone();
+    }
+
+    canvas.addEventListener('pointerdown', down);
+    canvas.addEventListener('pointermove', move);
+    window.addEventListener('pointerup', up);
+
+    canvas.addEventListener('touchstart', down, {passive:false});
+    canvas.addEventListener('touchmove', move, {passive:false});
+    canvas.addEventListener('touchend', up);
+
+    window.addEventListener('resize', resize);
+    resize();
+  }
+
+  document.querySelectorAll('.scratchWrap').forEach(initScratch);
+
+  // ---------- Toast ----------
+  let toastEl=null, toastT=null;
+  function toast(msg){
+    if(!toastEl){
+      toastEl = document.createElement('div');
+      toastEl.style.position='fixed';
+      toastEl.style.left='50%';
+      toastEl.style.bottom='18px';
+      toastEl.style.transform='translateX(-50%)';
+      toastEl.style.padding='10px 12px';
+      toastEl.style.borderRadius='999px';
+      toastEl.style.background='rgba(0,0,0,.55)';
+      toastEl.style.border='1px solid rgba(255,255,255,.16)';
+      toastEl.style.color='rgba(255,255,255,.92)';
+      toastEl.style.fontWeight='1000';
+      toastEl.style.fontSize='13px';
+      toastEl.style.backdropFilter='blur(10px)';
+      toastEl.style.zIndex='60';
+      document.body.appendChild(toastEl);
+    }
+    toastEl.textContent = msg;
+    toastEl.style.opacity='1';
+    clearTimeout(toastT);
+    toastT = setTimeout(()=>{ toastEl.style.opacity='0'; }, 1400);
+  }
+
+  // Start
+  setActiveNote(0);
+</script>
+</body>
+</html>
